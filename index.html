@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<title>Morning read</title>
+<meta name="claude:search" content="A daily reading app for two young readers. Each reader picks their own page to find four short news reads across Singapore, world, science and fun topics, a word of the day, a short quiz, a discussion question, spelling practice with spoken words, a reading streak, a bonus question on a sibling's story and a weekly points race between readers. Bright, phone-first design like a kids' news magazine or a daily learning app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Morning read">
+<meta name="theme-color" content="#ffcf3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ================================================================
+     MORNING READ (website version)
+     Daily content lives in daily.json beside this file; replace it each
+     morning in the same shape (see that file). Never use articles from
+     Stomp or Mothership (Adrian, 13 Dec 2026).
+     Scores save to the family's own Firebase project (config.js). If
+     config.js is empty or Firebase can't be reached, scores stay on the
+     phone and the girls get a code to send Dad instead.
+     ================================================================ -->
+<script id="daily" type="application/json">
+</script>
+<!-- ======================= END OF DAILY CONTENT ======================= -->
+
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#15132a);
+  --ink:light-dark(#1d1a2f,#f4f1ff);
+  --soft:light-dark(#5b5770,#bdb8d6);
+  --card:light-dark(#f6f4fb,#221f3d);
+  --line:light-dark(#e4e0ef,#36325a);
+  --sun:light-dark(#ffcf3d,#e8b32a);
+  --sky:light-dark(#ffe58a,#2a2552);
+  --k:light-dark(#ff6b4a,#ff7a5c);
+  --kd:light-dark(#d94a2b,#ffb19e);
+  --n:light-dark(#2f6fe4,#5b8ff0);
+  --nd:light-dark(#1f4fb0,#a9c3ff);
+  --ok:light-dark(#178a4c,#5fd89a);
+  --no:light-dark(#c73a3a,#ff8a8a);
+  --c:var(--k);--cd:var(--kd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+[hidden]{display:none!important}
+
+/* Home */
+.hero{background:var(--sky);padding-top:max(18px,env(safe-area-inset-top))}
+.hero .wrap{display:grid;gap:4px;padding-top:18px}
+.hero h1{font-size:clamp(40px,9vw,60px)}
+.hero p{margin:0;color:var(--soft);font-weight:700}
+.scene{display:block;width:100%;height:auto;max-height:220px;margin-top:6px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding-block:22px 34px}
+.who{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:left;border:0;border-radius:24px;padding:20px;background:var(--c);color:#fff;min-height:132px;box-shadow:0 6px 0 var(--cd)}
+.who:active{transform:translateY(3px);box-shadow:0 3px 0 var(--cd)}
+.who.n{--c:var(--n);--cd:var(--nd)}
+.who .av{width:76px;height:76px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font:800 40px/1 "Baloo 2",sans-serif}
+.who .nm{font:800 34px/1.05 "Baloo 2",sans-serif;color:#fff}
+.who span{display:block;font-weight:700;opacity:.95}
+.who .meta{display:flex;gap:12px;margin-top:6px;font-weight:800;flex-wrap:wrap}
+.foot{color:var(--soft);font-size:14px;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+
+/* Reader page */
+.top{background:var(--c);color:#fff;padding-top:max(14px,env(safe-area-inset-top))}
+.top .wrap{padding-block:12px 26px;display:grid;gap:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.22);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;color:#fff}
+.streak{display:flex;align-items:center;gap:6px;background:#fff;color:var(--cd);border-radius:999px;padding:6px 14px 6px 8px;font-weight:800;min-height:44px}
+.streak svg{width:26px;height:26px}
+.top h1{font-size:clamp(36px,8vw,52px);color:#fff}
+.top .date{font-weight:700;opacity:.95;margin:4px 0 0}
+.prog{display:grid;gap:6px}
+.track{height:14px;border-radius:999px;background:rgba(255,255,255,.3);overflow:hidden}
+.fill{height:100%;width:0;background:#fff;border-radius:999px;transition:width .4s}
+.prog small{font-weight:800;font-size:14px}
+.stale{background:var(--card);border-radius:16px;padding:12px 16px;margin-top:18px;font-weight:700;color:var(--soft)}
+
+section{padding-top:28px}
+section>h2{font-size:30px;margin-bottom:12px}
+.reads{display:grid;gap:14px}
+.read{background:var(--card);border-radius:22px;padding:18px 18px 16px;border:2px solid transparent;transition:border-color .2s}
+.read.done{border-color:var(--c)}
+.tag{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px}
+.read h3{font-size:25px;margin:10px 0 6px}
+.read p{margin:0 0 10px}
+.why{border-left:4px solid var(--c);padding-left:12px;color:var(--soft);font-weight:700}
+.src{font-size:14px;color:var(--soft);font-weight:700;margin-bottom:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--c);background:transparent;color:var(--ink)}
+.btn.solid{background:var(--c);color:#fff}
+.read.done .mark{background:var(--c);color:#fff}
+
+.word{background:var(--sun);color:#1d1a2f;border-radius:24px;padding:22px}
+.word h3{font-size:46px}
+.word .ty{font-style:italic;font-weight:700;margin:0 0 8px}
+.word p{margin:0 0 8px}
+.word .ex{font-weight:800}
+.word .ch{background:rgba(255,255,255,.55);border-radius:14px;padding:10px 14px;margin:6px 0 0}
+
+.q{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
+.q h3{font-family:Nunito,sans-serif;font-size:18px;font-weight:800;line-height:1.4;margin-bottom:12px}
+.q .n{color:var(--cd);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:48px;font-weight:700}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin:10px 0 0;font-weight:700}
+.fb b{color:var(--ok)}.fb i{color:var(--no);font-style:normal;font-weight:800}
+.score{background:var(--c);color:#fff;border-radius:22px;padding:18px;font-weight:800;font-size:19px}
+.open textarea{width:100%;min-height:110px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif;padding:12px}
+.model{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px 14px;border:2px dashed var(--c)}
+.sp{background:var(--card);border-radius:22px;padding:18px;margin-bottom:12px}
+.sp .sent{font-weight:700;margin:10px 0 12px}
+.sp .row{display:flex;gap:10px;flex-wrap:wrap}
+.sp input{flex:1 1 180px;font:700 18px/1.3 Nunito,sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.sp input:focus-visible{outline:3px solid var(--c);outline-offset:1px}
+.sp.ok input{border-color:var(--ok)}.sp.bad input{border-color:var(--no)}
+.sp .hear{display:inline-flex;align-items:center;gap:8px}
+.sp .rev{background:var(--sun);color:#1d1a2f}
+.lead{margin:-4px 0 14px;color:var(--soft);font-weight:700}
+.lg{background:var(--card);border-radius:24px;padding:18px 18px 14px;margin-top:22px}
+.lgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lgh h2{font-size:28px}.lgh span{color:var(--soft);font-weight:700;font-size:14px}
+.lr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:10px 0}
+.ln{display:flex;align-items:center;gap:4px;font-weight:800}
+.ln svg{width:22px;height:22px;flex:none}
+.lb{height:22px;border-radius:999px;background:var(--line);overflow:hidden}
+.lb div{height:100%;border-radius:999px;transition:width .5s}
+.lr b{font:800 22px/1 "Baloo 2",sans-serif;text-align:right}
+.dots{grid-column:2/4;display:flex;gap:5px;margin-top:-4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.lnote{margin:8px 0 0;font-weight:700}
+.lsmall{margin:6px 0 0;color:var(--soft);font-size:14px}
+.race{font-weight:800;font-size:14px;opacity:.95}
+.talk{background:var(--c);color:#fff;border-radius:24px;padding:22px}
+.talk h2{color:#fff;font-size:28px;margin-bottom:8px}
+.talk p{margin:0;font-size:19px;font-weight:700}
+.end{padding-block:28px max(36px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px}
+.left{justify-self:start;border:0;border-radius:999px;background:#fff;color:var(--cd);font-weight:800;padding:8px 16px;min-height:44px}
+.auto{font-weight:700;font-size:13px;opacity:.9}
+.chk{background:var(--card);border-radius:22px;padding:8px 18px}
+.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:800}
+.ci:last-child{border-bottom:0}
+.ci .tick{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--line);color:transparent;font-size:17px}
+.ci.ok .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.ci .cs{margin-left:auto;color:var(--soft);font-weight:700;font-size:15px;text-align:right}
+.ci button{margin-left:auto}
+.done-card{background:var(--c);color:#fff;border-radius:24px;padding:22px;margin-top:14px;position:relative;overflow:hidden}
+.done-card h3{font-size:34px;color:#fff;margin-bottom:6px}
+.done-card p{margin:6px 0 0;font-weight:700}
+.done-card .big{font:800 52px/1 "Baloo 2",sans-serif}
+.saved{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700}
+.sendbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;margin-top:12px}
+.sendbox p{margin:0 0 10px;font-weight:700}
+.code{font:800 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--card);border-radius:12px;padding:10px 12px;user-select:all;-webkit-user-select:all;word-break:break-all;margin-bottom:10px}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
+.addc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.addc summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.addc form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.addc input{flex:1 1 200px;font:700 16px/1.3 Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.addc .btn{--c:var(--ink)}
+.who .meta .dn{background:#fff;color:var(--c);border-radius:999px;padding:0 10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Morning read</h1>
+      <p id="today-line">Today's reads are ready</p>
+    </div>
+    <svg class="scene" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb6c8"/><stop offset="1" stop-color="#1f7fa1"/></linearGradient>
+      </defs>
+      <circle cx="610" cy="88" r="58" fill="#ff9d3c"/>
+      <circle cx="610" cy="88" r="44" fill="#ffd25e"/>
+      <g fill="#6b5ca8" opacity=".55">
+        <rect x="40" y="96" width="34" height="90"/><rect x="80" y="70" width="28" height="116"/><rect x="114" y="110" width="40" height="76"/>
+        <rect x="690" y="84" width="30" height="102"/><rect x="726" y="110" width="44" height="76"/>
+      </g>
+      <g fill="#3d3170">
+        <rect x="170" y="80" width="22" height="106"/><rect x="198" y="60" width="26" height="126"/><rect x="230" y="98" width="30" height="88"/>
+        <!-- three towers with a deck on top -->
+        <path d="M330 186 L334 74 L356 74 L358 186 Z"/><path d="M380 186 L384 74 L406 74 L408 186 Z"/><path d="M430 186 L434 74 L456 74 L458 186 Z"/>
+        <path d="M312 66 Q392 56 480 62 L480 74 L312 74 Z"/>
+        <rect x="500" y="104" width="34" height="82"/><rect x="540" y="122" width="26" height="64"/>
+      </g>
+      <g fill="#2f7a3b"><circle cx="280" cy="176" r="16"/><circle cx="300" cy="172" r="20"/><circle cx="586" cy="176" r="18"/></g>
+      <rect x="0" y="186" width="800" height="34" fill="url(#sea)"/>
+      <path d="M0 196 Q50 190 100 196 T200 196 T300 196 T400 196 T500 196 T600 196 T700 196 T800 196" stroke="#bfeaf1" stroke-width="3" fill="none" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="lg" id="league"></div>
+    <details class="lg addc" id="addc" hidden><summary>Add points from a code</summary>
+      <p class="lsmall">When one of the girls sends you a code from her own phone, paste her whole message here.</p>
+      <form id="addform" autocomplete="off"><input id="addin" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Paste the message or code"><button class="btn" type="submit">Add</button></form>
+      <p class="lnote" id="addmsg" aria-live="polite"></p></details>
+    <div class="pick" id="pick"></div>
+    <p class="foot">Tip: open your own page straight away by adding it to your Home Screen. Progress and streaks are saved on this device.</p>
+  </div>
+</main>
+
+<main id="reader" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <button class="back" id="back" type="button">‹ Home</button>
+        <div class="streak" id="streak" aria-live="polite"></div>
+      </div>
+      <div>
+        <h1 id="hello"></h1>
+        <p class="date" id="date"></p>
+      </div>
+      <div class="prog">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <small id="progtxt"></small>
+        <small class="race" id="race"></small>
+        <button class="left" id="left" type="button"></button>
+        <small class="auto">Everything saves by itself as you go. There is no submit button.</small>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="stale" id="stale" hidden></div>
+    <section><h2>Today's reads</h2><div class="reads" id="reads"></div></section>
+    <section><h2>Word of the day</h2><div class="word" id="word"></div></section>
+    <section id="spellsec" hidden><h2>Spelling practice</h2><p class="lead">Tap Hear it, then type the word. Words you miss come back on later days until you get them right.</p><div id="spell"></div></section>
+    <section><h2>Quick quiz</h2><div id="quiz"></div></section>
+    <section id="swapsec" hidden><h2>Sister swap</h2><p class="lead">Read one of your sister's stories, then answer her question for 10 bonus points.</p><div id="swap"></div></section>
+    <section id="finishsec"><h2>Today's checklist</h2><div id="finish"></div></section>
+    <section><div class="talk"><h2>Dinner-table question</h2><p id="talk"></p></div></section>
+    <p class="end">Summaries are written for you. Tap "Read the full story" to see the original article.</p>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+(async () => {
+  async function loadDaily() {
+    const el = document.getElementById('daily'), t = el ? el.textContent.trim() : '';
+    if (t) return JSON.parse(t);
+    const r = await fetch('daily.json', {cache:'no-store'});
+    if (!r.ok) throw new Error('daily ' + r.status);
+    return r.json();
+  }
+  const data = await loadDaily();
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https:\/\//.test(u || '') ? u : '#';
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const today = () => ymd(new Date());
+  const nice = s => parse(s).toLocaleDateString('en-SG', {weekday:'long', day:'numeric', month:'long'});
+  const flame = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#ff7a1a"/><path d="M12 12c.6 2 2.5 2.6 2.5 4.6a2.5 2.5 0 0 1-5 0c0-1.4.9-2.3 1.6-2.8.1 1 .5 1.4.9 1.4 0-1.2-.4-2.1 0-3.2z" fill="#ffd25e"/></svg>';
+
+  const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  const streakOf = id => {
+    const s = load('mr-streak-' + id, {last:'', n:0});
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    return (s.last === today() || s.last === ymd(y)) ? s.n : 0;
+  };
+  const markDay = id => {
+    const s = load('mr-streak-' + id, {last:'', n:0});
+    if (s.last === today()) return;
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    s.n = s.last === ymd(y) ? s.n + 1 : 1;
+    s.last = today();
+    save('mr-streak-' + id, s);
+  };
+
+  const stateKey = id => 'mr-day-' + id + '-' + data.date;
+  let who = null, st = null;
+
+  function home() {
+    $('today-line').textContent = 'Reads for ' + nice(data.date);
+    $('pick').innerHTML = Object.entries(data.readers).map(([id, r], i) => {
+      const s = load(stateKey(id), {read:[], ans:{}});
+      return `<button class="who ${i % 2 ? 'n' : ''}" data-id="${esc(id)}" type="button">
+        <span class="av">${esc(r.name[0])}</span>
+        <span><span class="nm">${esc(r.name)}</span><span>${esc(r.level)}</span>
+        <span class="meta">${allDone(id, s) ? '<span class="dn">Done today ✓</span>' : `<span>${s.read.length}/${r.reads.length} read</span>`}<span>${streakOf(id)}-day streak</span></span></span>
+      </button>`;
+    }).join('');
+  }
+
+  function progress() {
+    const r = data.readers[who];
+    const sl = st.spellList || [], sd = Object.keys(st.spell || {}).length;
+    const done = st.read.length + Object.keys(st.ans).length + sd;
+    const total = r.reads.length + r.quiz.length + sl.length;
+    $('fill').style.width = Math.round(done / total * 100) + '%';
+    $('progtxt').textContent = `${st.read.length} of ${r.reads.length} reads · ${Object.keys(st.ans).length} of ${r.quiz.length} quiz questions` + (sl.length ? ` · ${sd} of ${sl.length} spellings` : '');
+    record(who);
+    const left = parts(who, st).reduce((n, x) => n + Math.max(0, x.total - x.done), 0);
+    $('left').textContent = left ? `${left} thing${left === 1 ? '' : 's'} left · see the checklist` : 'All done for today ✓';
+    renderFinish();
+    const n = streakOf(who);
+    $('streak').innerHTML = flame + `<span>${n} day${n === 1 ? '' : 's'}</span>`;
+  }
+
+  function reader(id) {
+    who = id; wasAll = null; const r = data.readers[id];
+    st = load(stateKey(id), {read:[], ans:{}, open:''});
+    document.documentElement.style.setProperty('--c', `var(--${id === 'natalie' ? 'n' : 'k'})`);
+    document.documentElement.style.setProperty('--cd', `var(--${id === 'natalie' ? 'nd' : 'kd'})`);
+    $('hello').textContent = 'Morning, ' + r.name;
+    $('date').textContent = nice(data.date);
+    const stale = data.date !== today();
+    $('stale').hidden = !stale;
+    $('stale').textContent = stale ? `These are the reads from ${nice(data.date)}. New ones arrive each morning.` : '';
+
+    $('reads').innerHTML = r.reads.map((a, i) => `
+      <article class="read ${st.read.includes(i) ? 'done' : ''}" id="read-${i}">
+        <span class="tag">${esc(a.cat)}</span>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.summary)}</p>
+        <p class="why">${esc(a.why)}</p>
+        <div class="src">${esc(a.source)} · ${esc(a.date)} · ${esc(a.mins)} min read</div>
+        <div class="acts">
+          <button class="btn mark" type="button" data-read="${i}">${st.read.includes(i) ? 'Read ✓' : 'I read this'}</button>
+          <a class="btn" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Read the full story</a>
+        </div>
+      </article>`).join('');
+
+    const w = r.word;
+    $('word').innerHTML = `<h3>${esc(w.word)}</h3><p class="ty">${esc(w.type)}</p><p>${esc(w.meaning)}</p><p class="ex">"${esc(w.example)}"</p><p class="ch">${esc(w.challenge)}</p>`;
+
+    setupSpell();
+    renderQuiz();
+    renderSwap();
+    $('talk').textContent = r.discuss;
+    progress();
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuiz() {
+    const r = data.readers[who];
+    let html = r.quiz.map((q, i) => {
+      const a = st.ans[i];
+      const answered = a !== undefined;
+      return `<div class="q"><h3><span class="n">${i + 1}.</span>${esc(q.q)}</h3><div class="opts">${
+        q.options.map((o, j) => {
+          let c = '';
+          if (answered && j === q.answer) c = 'right';
+          else if (answered && j === a) c = 'wrong';
+          return `<button class="opt ${c}" type="button" data-q="${i}" data-o="${j}" ${answered ? 'disabled' : ''}>${esc(o)}</button>`;
+        }).join('')}</div>${
+        answered ? `<p class="fb">${a === q.answer ? '<b>Correct!</b> ' : '<i>Not quite.</i> '}${esc(q.explain)}</p>` : ''}</div>`;
+    }).join('');
+    if (r.open) {
+      html += `<div class="q open"><h3><span class="n">${r.quiz.length + 1}.</span>${esc(r.open.q)}</h3>
+        <label for="openans" class="src">Write your answer in a full sentence, then check it.</label>
+        <textarea id="openans">${esc(st.open || '')}</textarea>
+        <div class="acts" style="margin-top:10px"><button class="btn solid" type="button" id="showmodel">Check a model answer</button></div>
+        <div class="model" id="model" hidden><b>Model answer:</b> ${esc(r.open.model)}</div></div>`;
+    }
+    const n = Object.keys(st.ans).length;
+    if (n === r.quiz.length) {
+      const right = r.quiz.filter((q, i) => st.ans[i] === q.answer).length;
+      html += `<div class="score">You scored ${right} out of ${r.quiz.length}. ${right === r.quiz.length ? 'Perfect! ' : ''}Today counts towards your streak.</div>`;
+    }
+    $('quiz').innerHTML = html;
+  }
+
+  // ---- Points and weekly race ----
+  const weekOf = d => { const x = new Date(d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return ymd(x); };
+  const thisWeek = () => weekOf(new Date());
+  const lastWeek = () => { const d = new Date(); d.setDate(d.getDate() - 7); return weekOf(d); };
+  const crown = '<svg viewBox="0 0 24 24" aria-label="Leading"><path d="M3 18 L4.5 7 L9 11 L12 5 L15 11 L19.5 7 L21 18 Z" fill="#ffc21a" stroke="#c98a00" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  let db = null, rows = [], dbState = 'wait', chain = Promise.resolve(), wasAll = null;
+  const pushed = {}, saveState = {};
+  const boardRows = () => (data.board && Array.isArray(data.board.rows)) ? data.board.rows : [];
+
+  // ---- Today's checklist ----
+  function parts(id, s) {
+    const r = data.readers[id];
+    const out = [{label:'Reads', done:(s.read || []).length, total:r.reads.length, go:'reads'},
+      {label:'Quiz', done:Object.keys(s.ans || {}).length, total:r.quiz.length, go:'quiz'}];
+    const sl = s.spellList || r.spelling || [];
+    if (sl.length) out.push({label:'Spelling', done:Object.keys(s.spell || {}).length, total:sl.length, go:'spellsec'});
+    const sw = data.swap && data.swap[id];
+    if (sw && data.readers[sw.from]) out.push({label:'Sister swap', done:s.swap !== undefined ? 1 : 0, total:1, go:'swapsec'});
+    return out;
+  }
+  const allDone = (id, s) => parts(id, s).every(x => x.done >= x.total);
+  const onBoard = (key, p) => [...rows, ...boardRows()].some(r => r && r.reader + '-' + r.date === key && +r.points >= p);
+
+  // ---- Score codes (for phones that can't reach the shared scoreboard) ----
+  const yy = d => d.slice(2).replace(/-/g, '');
+  const unyy = c => '20' + c.slice(0, 2) + '-' + c.slice(2, 4) + '-' + c.slice(4, 6);
+  const csum = str => { let h = 7; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) % 1679616; return h.toString(36).toUpperCase().padStart(4, '0').slice(-2); };
+  function makeCode(id, date, week, p) { const body = `${id[0].toUpperCase()}${yy(date)}-${yy(week)}-${p}`; return body + '-' + csum(body); }
+  function readCode(txt) {
+    const m = String(txt || '').toUpperCase().match(/([A-Z])(\d{6})-(\d{6})-(\d{1,3})-([A-Z0-9]{2})/);
+    if (!m) return null;
+    const body = `${m[1]}${m[2]}-${m[3]}-${m[4]}`;
+    const id = Object.keys(data.readers).find(k => k[0].toUpperCase() === m[1]);
+    const p = +m[4];
+    if (csum(body) !== m[5] || !id || p > 110) return {bad:true};
+    return {id, date:unyy(m[2]), week:unyy(m[3]), p};
+  }
+  function sendBox(p) {
+    const code = makeCode(who, data.date, st.week || thisWeek(), p);
+    const text = `${data.readers[who].name}'s Morning read points for ${nice(data.date)}: ${p}. Code: ${code}`;
+    return `<div class="sendbox"><p>Send this code to Dad. When he adds it on his phone, your points join the race.</p>
+      <div class="code">${esc(code)}</div>
+      <div class="acts"><button class="btn solid" type="button" data-send="${esc(text)}">Send to Dad</button><button class="btn" type="button" data-copy="${esc(text)}">Copy</button></div>
+      <p class="lsmall" id="sendmsg" aria-live="polite"></p></div>`;
+  }
+  function confetti() {
+    const box = $('conf'); if (!box) return;
+    const cols = ['#ffcf3d', '#ffffff', '#5fd89a', '#ff9bd2', '#8fd3ff'];
+    box.innerHTML = Array.from({length:36}, (_, i) => `<i style="left:${Math.round(Math.random() * 100)}%;background:${cols[i % cols.length]};animation-delay:${(Math.random() * .6).toFixed(2)}s"></i>`).join('');
+  }
+  function renderFinish() {
+    if (!who || !st) return;
+    const ps = parts(who, st), all = ps.every(x => x.done >= x.total);
+    const p = pointsFor(who, st), key = who + '-' + data.date;
+    let html = `<div class="chk">${ps.map(x => { const ok = x.done >= x.total;
+      return `<div class="ci ${ok ? 'ok' : ''}"><span class="tick" aria-hidden="true">✓</span><span>${esc(x.label)}</span>${ok ? '<span class="cs">Done</span>'
+        : `<button class="btn" type="button" data-go="${x.go}">${x.done} of ${x.total} · Go</button>`}</div>`; }).join('')}</div>`;
+    if (all) {
+      const ss = saveState[key];
+      const saved = dbState === 'live' && (ss === 'saved' || (ss !== 'saving' && ss !== 'failed' && onBoard(key, p)));
+      const saving = (dbState === 'live' && ss === 'saving') || dbState === 'wait';
+      html += `<div class="done-card"><div class="conf" id="conf"></div><h3>All done for today!</h3><p><span class="big">${p}</span> points</p>
+        <div class="saved">${saved ? 'Saved. Your points are on the scoreboard, so you can close the app.' : saving ? 'Saving your points…'
+          : 'Saved on this phone. Send your points to Dad so they count in the race.'}</div>
+        ${saved || saving ? '' : sendBox(p)}</div>`;
+    } else {
+      html += '<p class="lead" style="margin-top:12px">Finish everything above to complete today. Your answers and points save by themselves as you go.</p>';
+    }
+    $('finish').innerHTML = html;
+    if (all && wasAll === false) confetti();
+    wasAll = all;
+  }
+
+  function pointsFor(id, s) {
+    const r = data.readers[id];
+    const readPts = r.reads.length ? 40 * s.read.length / r.reads.length : 0;
+    const list = s.spellList || [], sp = s.spell || {};
+    const total = r.quiz.length + list.length;
+    const right = r.quiz.filter((q, i) => s.ans[i] === q.answer).length
+      + list.filter((x, i) => sp[i] !== undefined && norm(sp[i]) === norm(x.word)).length;
+    const sw = data.swap && data.swap[id];
+    const bonus = sw && s.swap === sw.answer ? 10 : 0;
+    return Math.round(readPts + (total ? 60 * right / total : 0)) + bonus;
+  }
+  function record(id) {
+    const p = pointsFor(id, st);
+    if (!st.week) { if (!p) return; st.week = thisWeek(); save(stateKey(id), st); }
+    const m = load('mr-points', {});
+    m[id + '|' + data.date] = {p, week: st.week};
+    save('mr-points', m);
+    push(id, data.date, p, st.week);
+    $('progtxt').textContent += ` · ${p} points today`;
+    renderLeague();
+  }
+  function push(id, date, p, week) {
+    const key = id + '-' + date;
+    if (!db || dbState !== 'live' || pushed[key] === p) return;
+    const theirs = rows.find(r => r && r.reader === id && r.date === date);
+    if (theirs && +theirs.points >= p) { pushed[key] = p; saveState[key] = 'saved'; return; }
+    pushed[key] = p; saveState[key] = 'saving';
+    chain = chain.then(() => db.doc('scores/' + key).set({reader: id, date, week, points: p}))
+      .then(() => { if (pushed[key] === p) saveState[key] = 'saved'; renderFinish(); })
+      .catch(() => { delete pushed[key]; saveState[key] = 'failed'; renderFinish(); });
+  }
+  function backlog() {
+    const m = load('mr-points', {});
+    for (const [k, v] of Object.entries(m)) {
+      const [id, date] = k.split('|');
+      if (data.readers[id] && (v.week === thisWeek() || v.week === lastWeek())) push(id, date, v.p, v.week);
+    }
+  }
+  function totals(week) {
+    const best = {}, t = {};
+    for (const id in data.readers) t[id] = {p: 0, days: 0};
+    for (const r of [...rows, ...boardRows()]) {
+      if (!r || r.week !== week || !t[r.reader]) continue;
+      const k = r.reader + '|' + r.date;
+      best[k] = Math.max(best[k] || 0, Math.min(110, Math.max(0, Number(r.points) || 0)));
+    }
+    for (const [k, v] of Object.entries(load('mr-points', {}))) {
+      if (v.week !== week) continue;
+      if (t[k.split('|')[0]]) best[k] = Math.max(best[k] || 0, v.p);
+    }
+    for (const [k, p] of Object.entries(best)) { const id = k.split('|')[0]; t[id].p += p; if (p > 0) t[id].days++; }
+    return t;
+  }
+  function renderLeague() {
+    const ids = Object.keys(data.readers);
+    const t = totals(thisWeek()), lw = totals(lastWeek());
+    const max = Math.max(1, ...ids.map(id => t[id].p));
+    const sorted = [...ids].sort((a, b) => t[b].p - t[a].p);
+    const lead = t[sorted[0]].p > t[sorted[1]].p ? sorted[0] : null;
+    const name = id => esc(data.readers[id].name);
+    let note;
+    if (!t[sorted[0]].p) note = 'New week! Finish your reads and quiz to get on the board.';
+    else if (!lead) note = `It's a tie at ${t[sorted[0]].p} points!`;
+    else note = `${name(lead)} leads by ${t[lead].p - t[sorted[1]].p} points.`;
+    const lwTop = [...ids].sort((a, b) => lw[b].p - lw[a].p);
+    const lwLine = lw[lwTop[0]].p ? (lw[lwTop[0]].p > lw[lwTop[1]].p ? `Last week: ${name(lwTop[0])} won, ${lw[lwTop[0]].p} to ${lw[lwTop[1]].p}.` : `Last week ended in a tie.`) : '';
+    const asOf = data.board && data.board.asOf;
+    const sync = dbState === 'off' ? (asOf ? `Points from other phones were last brought in on ${nice(asOf)}. When you finish, send your points to Dad so they count.`
+        : 'Only this phone\'s points show here. When you finish, send your points to Dad so they count.')
+      : dbState === 'slow' ? 'Can\'t reach the scoreboard right now, so these points may be out of date.' : '';
+    $('addc').hidden = dbState !== 'live';
+    $('league').innerHTML = `<div class="lgh"><h2>This week's race</h2><span>Monday to Sunday</span></div>
+      ${ids.map(id => `<div class="lr"><span class="ln">${lead === id ? crown : ''}${name(id)}</span>
+        <div class="lb"><div style="width:${Math.round(t[id].p / max * 100)}%;background:var(--${id === 'natalie' ? 'n' : 'k'})"></div></div><b>${t[id].p}</b>
+        <span class="dots" aria-label="${t[id].days} days played">${[0,1,2,3,4,5,6].map(i => `<i class="${i < t[id].days ? 'on' : ''}"></i>`).join('')}</span></div>`).join('')}
+      <p class="lnote">${note}</p>${lwLine ? `<p class="lsmall">${lwLine}</p>` : ''}
+      <p class="lsmall">Points each day: up to 40 for reading, 60 for right answers, and 10 for the sister swap.</p>${sync ? `<p class="lsmall">${sync}</p>` : ''}`;
+    if (who) $('race').textContent = 'This week: ' + ids.map(id => `${data.readers[id].name} ${t[id].p}`).join(' · ');
+  }
+  // Shared scoreboard: the family's own Firebase project when config.js is filled in, otherwise Claude's db.
+  const usingFirebase = () => !!(window.MR_FIREBASE && window.MR_FIREBASE.apiKey && window.firebase);
+  async function getStore() {
+    if (usingFirebase()) {
+      if (!firebase.apps.length) firebase.initializeApp(window.MR_FIREBASE);
+      await firebase.auth().signInAnonymously();
+      return firebase.firestore();
+    }
+    return window.claude && window.claude.use ? window.claude.use('db') : null;
+  }
+  function startDb() {
+    const use = getStore();
+    Promise.resolve(use).then(d => {
+      if (!d) { dbState = 'off'; renderLeague(); renderFinish(); return; }
+      db = d;
+      const timer = setTimeout(() => { if (dbState === 'wait') { dbState = 'slow'; renderLeague(); renderFinish(); } }, 10000);
+      db.collection('scores').where('week', 'in', [thisWeek(), lastWeek()]).onSnapshot(snap => {
+        rows = snap.docs.map(x => x.data()).filter(r => r && typeof r === 'object');
+        if (!snap.metadata.fromCache) { clearTimeout(timer); const first = dbState !== 'live'; dbState = 'live'; if (first) backlog(); }
+        renderLeague();
+        if ($('home').hidden === false) home(); else renderFinish();
+      }, () => { clearTimeout(timer); dbState = 'off'; renderLeague(); renderFinish(); });
+    }).catch(() => { dbState = 'off'; renderLeague(); renderFinish(); });
+  }
+
+  // ---- Sister swap ----
+  function renderSwap() {
+    const sw = data.swap && data.swap[who];
+    const sis = sw && data.readers[sw.from];
+    const a = sis && sis.reads[sw.read];
+    $('swapsec').hidden = !a;
+    if (!a) return;
+    const done = st.swap !== undefined;
+    $('swap').innerHTML = `<article class="read"><span class="tag">From ${esc(sis.name)}'s reads</span><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p>
+      <div class="acts"><a class="btn" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">Read the full story</a></div></article>
+      <div class="q" style="margin-top:14px"><h3>${esc(sw.q)}</h3><div class="opts">${sw.options.map((o, j) => {
+        const c = done && j === sw.answer ? 'right' : done && j === st.swap ? 'wrong' : '';
+        return `<button class="opt ${c}" type="button" data-swap="${j}" ${done ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>
+      ${done ? `<p class="fb">${st.swap === sw.answer ? '<b>Correct! +10 bonus points.</b> ' : '<i>Not quite.</i> '}${esc(sw.explain)}</p>` : ''}</div>`;
+  }
+
+  // ---- Spelling ----
+  const norm = w => String(w || '').trim().toLowerCase().replace(/[’']/g, "'");
+  const blank = (sent, w) => esc(sent).replace(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), '<b>_______</b>');
+  function setupSpell() {
+    const r = data.readers[who];
+    const sec = $('spellsec');
+    if (!r.spelling || !r.spelling.length) { sec.hidden = true; st.spellList = []; return; }
+    sec.hidden = false;
+    if (!st.spellList) {
+      const bank = load('mr-spell-' + who, {missed:{}});
+      const todays = r.spelling.map(x => ({word:x.word, sentence:x.sentence, review:false}));
+      const have = new Set(todays.map(x => norm(x.word)));
+      const review = Object.entries(bank.missed).filter(([w]) => !have.has(norm(w))).slice(0, 4)
+        .map(([w, sentence]) => ({word:w, sentence, review:true}));
+      st.spellList = [...review, ...todays];
+      st.spell = st.spell || {};
+      save(stateKey(who), st);
+    }
+    renderSpell();
+  }
+  function renderSpell() {
+    st.spell = st.spell || {};
+    $('spell').innerHTML = st.spellList.map((x, i) => {
+      const a = st.spell[i]; const done = a !== undefined; const ok = done && norm(a) === norm(x.word);
+      return `<div class="sp ${done ? (ok ? 'ok' : 'bad') : ''}">
+        <div class="acts"><button class="btn solid hear" type="button" data-say="${i}">Hear it</button>${x.review ? '<span class="tag rev">Try again</span>' : ''}</div>
+        <p class="sent">${blank(x.sentence, x.word)}</p>
+        <form class="row" data-spell="${i}" autocomplete="off">
+          <label for="sp-${i}" class="src" hidden>Word ${i + 1}</label>
+          <input id="sp-${i}" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" value="${done ? esc(a) : ''}" ${done ? 'disabled' : ''} placeholder="Type the word">
+          ${done ? '' : '<button class="btn" type="submit">Check</button>'}
+        </form>
+        ${done ? `<p class="fb">${ok ? '<b>Correct!</b>' : `<i>Not quite.</i> It's spelt <b>${esc(x.word)}</b>. It will come back another day.`}</p>` : ''}
+      </div>`;
+    }).join('') + (Object.keys(st.spell).length === st.spellList.length
+      ? `<div class="score">Spelling: ${st.spellList.filter((x, i) => norm(st.spell[i]) === norm(x.word)).length} out of ${st.spellList.length} right.</div>` : '');
+    $('speechnote')?.remove();
+    if (!('speechSynthesis' in window)) $('spell').insertAdjacentHTML('afterbegin', '<p class="stale" id="speechnote">Sound is not available here, so use the sentence clue and ask someone to read the word aloud.</p>');
+  }
+  function say(i) {
+    const x = st.spellList[i];
+    try {
+      const ss = window.speechSynthesis; ss.cancel();
+      const vs = ss.getVoices();
+      const v = vs.find(v => /en-(GB|SG|AU)/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+      [x.word, x.sentence, x.word].forEach(t => { const u = new SpeechSynthesisUtterance(t); u.rate = 0.85; u.lang = v ? v.lang : 'en-GB'; if (v) u.voice = v; ss.speak(u); });
+    } catch {}
+  }
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('[data-spell]'); if (!f) return;
+    e.preventDefault();
+    const i = +f.dataset.spell, val = f.querySelector('input').value;
+    if (!val.trim()) return;
+    const x = st.spellList[i];
+    st.spell[i] = val.trim();
+    save(stateKey(who), st);
+    const bank = load('mr-spell-' + who, {missed:{}});
+    if (norm(val) === norm(x.word)) delete bank.missed[x.word]; else bank.missed[x.word] = x.sentence;
+    save('mr-spell-' + who, bank);
+    renderSpell(); progress();
+    const next = document.querySelector('.sp input:not([disabled])'); if (next) next.focus({preventScroll:false});
+  });
+
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (go) { const el = $(go.dataset.go); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if (e.target.id === 'left') { $('finishsec').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    const sd = e.target.closest('[data-send],[data-copy]');
+    if (sd) {
+      const text = sd.dataset.send || sd.dataset.copy, msg = $('sendmsg');
+      const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+        .then(() => { msg.textContent = 'Copied. Paste it in a message to Dad.'; })
+        .catch(() => { msg.textContent = 'Press and hold the code above to copy it, then send it to Dad.'; });
+      if (sd.dataset.send && navigator.share) navigator.share({text}).catch(err => { if (!err || err.name !== 'AbortError') copy(); });
+      else copy();
+      return;
+    }
+    const swb = e.target.closest('[data-swap]');
+    if (swb && !swb.disabled) { st.swap = +swb.dataset.swap; save(stateKey(who), st); renderSwap(); progress(); return; }
+    const sb = e.target.closest('[data-say]');
+    if (sb) { say(+sb.dataset.say); return; }
+    const p = e.target.closest('.who');
+    if (p) { location.hash = p.dataset.id; return; }
+    const m = e.target.closest('[data-read]');
+    if (m) {
+      const i = +m.dataset.read;
+      st.read = st.read.includes(i) ? st.read.filter(x => x !== i) : [...st.read, i];
+      save(stateKey(who), st);
+      const el = $('read-' + i);
+      el.classList.toggle('done', st.read.includes(i));
+      m.textContent = st.read.includes(i) ? 'Read ✓' : 'I read this';
+      progress(); return;
+    }
+    const o = e.target.closest('.opt');
+    if (o && !o.disabled) {
+      st.ans[o.dataset.q] = +o.dataset.o;
+      save(stateKey(who), st);
+      if (Object.keys(st.ans).length === data.readers[who].quiz.length) markDay(who);
+      renderQuiz(); progress(); return;
+    }
+    if (e.target.id === 'showmodel') { $('model').hidden = false; return; }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'openans') { st.open = e.target.value; save(stateKey(who), st); }
+  });
+  $('back').addEventListener('click', () => { location.hash = ''; });
+  $('addform').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = readCode($('addin').value), msg = $('addmsg');
+    if (!c) { msg.textContent = 'I couldn\'t find a code in that. A code looks like N261219-261214-74-K7.'; return; }
+    if (c.bad) { msg.textContent = 'That code doesn\'t look right. Check that it was copied in full.'; return; }
+    if (!db || dbState !== 'live') { msg.textContent = 'The scoreboard isn\'t reachable right now. Try again in a moment.'; return; }
+    const name = data.readers[c.id].name, key = c.id + '-' + c.date;
+    const theirs = rows.find(r => r && r.reader === c.id && r.date === c.date);
+    if (theirs && +theirs.points >= c.p) { msg.textContent = `${name}'s ${theirs.points} points for ${nice(c.date)} are already on the board.`; return; }
+    msg.textContent = 'Adding…';
+    chain = chain.then(() => db.doc('scores/' + key).set({reader:c.id, date:c.date, week:c.week, points:c.p}))
+      .then(() => { msg.textContent = `Added ${name}'s ${c.p} points for ${nice(c.date)}.`; $('addin').value = ''; })
+      .catch(() => { msg.textContent = usingFirebase() ? 'I couldn\'t save it. Check the internet connection and try again.' : 'I couldn\'t save it. Open this page on the phone that is signed in to your Claude account.'; });
+  });
+
+  function route() {
+    const id = location.hash.slice(1);
+    const isReader = !!data.readers[id];
+    $('home').hidden = isReader;
+    $('reader').hidden = !isReader;
+    if (isReader) reader(id); else { who = null; home(); renderLeague(); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  startDb();
+})().catch(() => {
+  document.body.insertAdjacentHTML('afterbegin', '<p class="stale" style="margin:18px">Today\'s reads didn\'t load. Check the internet connection, then open the page again.</p>');
+});
+</script>
+</body>
+</html>

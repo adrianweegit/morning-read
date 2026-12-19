@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-19",
+  "readers": {
+    "kaylie": {
+      "name": "Kaylie",
+      "level": "Primary 5 going on 6",
+      "reads": [
+        {
+          "cat": "Singapore",
+          "title": "Dinosaurs stomp into Gardens by the Bay",
+          "summary": "A new dinosaur show called Prehistoric Planet: Discovering Dinosaurs has opened at the IMBA Theatre at Gardens by the Bay. It is the first time it has come to Southeast Asia. Pictures are projected all the way around the walls, so you feel like you are standing in the Cretaceous period with a Tyrannosaurus rex, giant sea reptiles called mosasaurs and flying creatures. It is based on a TV series, and the music is by Hans Zimmer, who wrote music for The Lion King. It runs until 30 June 2027.",
+          "why": "Scientists cannot film dinosaurs, so shows like this use fossils and clever computer graphics to imagine how they moved and lived.",
+          "source": "TheSmartLocal",
+          "date": "11 Dec 2026",
+          "mins": 3,
+          "url": "https://thesmartlocal.com/read/prehistoric-planet-discovering-dinosaurs-imba-theatre/amp/"
+        },
+        {
+          "cat": "World",
+          "title": "A log that gives presents, and 12 other odd Christmas visitors",
+          "summary": "Christmas looks very different around the world. In Iceland, 13 cheeky Yule Lads visit one by one on the 13 nights before Christmas. Each has a silly name, like Spoon-Licker, and children leave a shoe on the windowsill for a small gift, or a raw potato if they were naughty! In Ukraine, families hang sparkly spiderweb decorations because of a legend about a kind spider. In Japan, many families eat fried chicken from KFC on Christmas, a habit that started with an advert in 1974.",
+          "why": "Every country mixes old stories, food and even adverts into its own way of celebrating.",
+          "source": "DOGOnews",
+          "date": "16 Dec 2026",
+          "mins": 3,
+          "url": "https://www.dogonews.com/2026/12/16/unusual-christmas-traditions-around-the-world"
+        },
+        {
+          "cat": "Space",
+          "title": "Earth's tiny second moon says goodbye",
+          "summary": "For about eight months, Earth had a mini-moon! A space rock called 2026 QQ8, only about 1.8 metres wide, was caught by Earth's gravity in April and circled with us until 7 December, a little earlier than scientists expected. It was first spotted in August, and in October experts confirmed it was an asteroid and not a piece of space junk. It was never close enough to be dangerous. Scientists think Earth may have a tiny mini-moon like this almost all the time, but most are too small to notice.",
+          "why": "Our Moon is about 3,400 km wide, so this mini-moon was about as big as a tall man. Finding something that small in space shows how good telescopes have become.",
+          "source": "DOGOnews",
+          "date": "14 Dec 2026",
+          "mins": 3,
+          "url": "https://www.dogonews.com/2026/12/14/earths-latest-mini-moon-leaves-before-the-holidays"
+        },
+        {
+          "cat": "Animals",
+          "title": "A new red panda arrives from Taipei",
+          "summary": "Mandai Wildlife Reserve has welcomed a female red panda called Ke Yue from Taipei Zoo in Taiwan, as part of an exchange between the two zoos. She is the second red panda to come from Taipei, after a male called Yaffa. Before she meets visitors, Ke Yue is staying in quarantine, a short time apart so vets and keepers can check that she is healthy. Mandai calls her an ambassador for red pandas, which are endangered: fewer than 10,000 are left in the wild.",
+          "why": "Red pandas are losing their forest homes. When visitors meet one at the zoo, they care more about saving the wild ones.",
+          "source": "The Star (from The Straits Times)",
+          "date": "8 Dec 2026",
+          "mins": 2,
+          "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/08/singapore039s-mandai-wildlife-reserve-welcomes-new-red-panda-from-taipei"
+        }
+      ],
+      "word": {
+        "word": "temporary",
+        "type": "adjective",
+        "meaning": "Lasting for only a short time, not forever.",
+        "example": "The tiny asteroid was Earth's temporary mini-moon for about eight months.",
+        "challenge": "Think of something temporary in your life this month, and something you hope is permanent."
+      },
+      "quiz": [
+        {
+          "q": "Where can you see the new Prehistoric Planet dinosaur show?",
+          "options": [
+            "Sentosa",
+            "Gardens by the Bay",
+            "Jurong Bird Park",
+            "Changi Airport"
+          ],
+          "answer": 1,
+          "explain": "It is at the IMBA Theatre at Gardens by the Bay, until 30 June 2027."
+        },
+        {
+          "q": "In Iceland, what might a naughty child find in their shoe?",
+          "options": [
+            "A lump of coal",
+            "A raw potato",
+            "A spider",
+            "Nothing at all"
+          ],
+          "answer": 1,
+          "explain": "Good children get a small gift from the Yule Lads, but naughty ones may find a raw potato!"
+        },
+        {
+          "q": "Why did scientists call 2026 QQ8 a 'mini-moon'?",
+          "options": [
+            "It was made of cheese",
+            "It circled Earth for a while, like a very small moon",
+            "It was bigger than our Moon",
+            "It shone brightly at night"
+          ],
+          "answer": 1,
+          "explain": "Earth's gravity caught the small asteroid, so it went round Earth for about eight months before drifting away."
+        }
+      ],
+      "open": {
+        "q": "Ke Yue is called an 'ambassador' for red pandas. Explain what this means and how she can help red pandas in the wild.",
+        "model": "An ambassador represents others. Ke Yue represents all red pandas, so when visitors see her, they learn that red pandas are endangered and may support efforts to protect their forest homes."
+      },
+      "spelling": [
+        {
+          "word": "prehistoric",
+          "sentence": "The show takes you back to prehistoric times when dinosaurs ruled."
+        },
+        {
+          "word": "tradition",
+          "sentence": "Eating fried chicken at Christmas is a tradition in Japan."
+        },
+        {
+          "word": "mischief",
+          "sentence": "Each Yule Lad gets up to a different kind of mischief."
+        },
+        {
+          "word": "asteroid",
+          "sentence": "The mini-moon turned out to be a tiny asteroid."
+        },
+        {
+          "word": "temporary",
+          "sentence": "Earth's second moon was only a temporary visitor."
+        },
+        {
+          "word": "ambassador",
+          "sentence": "Ke Yue is an ambassador for red pandas."
+        },
+        {
+          "word": "endangered",
+          "sentence": "Red pandas are endangered because their forests are disappearing."
+        },
+        {
+          "word": "quarantine",
+          "sentence": "The new red panda stays in quarantine until the vets are sure she is healthy."
+        }
+      ],
+      "discuss": "If you could add one new Christmas tradition to our family, something fun, silly or kind, what would it be?"
+    },
+    "natalie": {
+      "name": "Natalie",
+      "level": "Secondary 1 going on 2",
+      "reads": [
+        {
+          "cat": "Singapore",
+          "title": "Goodbye ERP gantries, hello satellites",
+          "summary": "From 1 January 2027, Singapore switches to ERP 2, a road-pricing system that uses satellite navigation instead of the big gantries over roads. A small on-board unit in each car works out when the car passes a charging point, shows the price before the driver gets there, and shows what was charged afterwards. Blue oval road markings and new signs show where charging points are. By 1 December, 99 per cent of eligible vehicles had the unit fitted, leaving about 8,000 to go. Owners who miss the deadline can be fined up to $20,000.",
+          "why": "ERP charges more when roads are busy so that people choose other times or routes. Satellites make the system more flexible, because charging points no longer need a structure built over the road.",
+          "source": "Land Transport Authority",
+          "date": "7 Dec 2026",
+          "mins": 3,
+          "url": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/12/news-releases/erp-2-transition-from-1-jan-27.html"
+        },
+        {
+          "cat": "World",
+          "title": "139 countries team up against wildlife smuggling",
+          "summary": "In a month-long operation called Thunder 2026, police and customs officers in 139 countries, including Singapore, worked together to catch people trading wild animals and plants illegally. Worldwide they seized more than 60,000 animals, plants and animal products and identified over 1,000 suspects. In Singapore, officers recovered more than 100 live reptiles, mammals, bugs and sea creatures from people suspected of selling them through messaging apps. The operation was run by Interpol and the World Customs Organization.",
+          "why": "Smugglers work across borders and online, so no country can stop them alone. Many of the animals traded are endangered.",
+          "source": "The Star (from The Straits Times)",
+          "date": "17 Dec 2026",
+          "mins": 3,
+          "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/17/over-100-live-animals-recovered-in-singapore-as-part-of-interpol-efforts-to-tackle-wildlife-trafficking"
+        },
+        {
+          "cat": "Science",
+          "title": "Northern lights on a planet 63 light-years away?",
+          "summary": "Astronomers using the MeerKAT radio telescope in South Africa picked up radio waves that seem to come from Beta Pictoris b, a giant gas planet about 10 times heavier than Jupiter. The waves look like the kind made by auroras, the glowing lights near Earth's poles. If other scientists confirm it, this would be the first clear sign of auroras on a planet outside our solar system, and the first direct measurement of such a planet's magnetic field, which may be over 2,000 times stronger than Earth's. The study has not yet been checked by other experts.",
+          "why": "A magnetic field protects a planet's air from being stripped away by its star, so it is one clue in the search for planets that could support life.",
+          "source": "Science News Explores",
+          "date": "17 Dec 2026",
+          "mins": 4,
+          "url": "https://www.snexplores.org/article/radio-waves-exoplanet-aurora-glow"
+        },
+        {
+          "cat": "Big idea",
+          "title": "Can you learn to be funny?",
+          "summary": "Anne Libera teaches comedy at The Second City in Chicago and started the first university comedy degree in the US. She says she was not naturally funny but learned to be funnier, because comedy has a structure: notice something surprising, then build on it. She suggests treating jokes like science experiments: guess what will work, try it, and change what does not. Improv games, she says, train you to listen and respond, and failing is part of learning any new skill.",
+          "why": "Being willing to be bad at something at first is how you get good at anything, from jokes to maths to a new sport.",
+          "source": "Science News Explores",
+          "date": "16 Dec 2026",
+          "mins": 4,
+          "url": "https://www.snexplores.org/article/comedy-professor-teach-funny-humor"
+        }
+      ],
+      "word": {
+        "word": "compulsory",
+        "type": "adjective",
+        "meaning": "Required by a rule or law; something you must do.",
+        "example": "Fitting an on-board unit becomes compulsory for eligible cars from 1 January 2027.",
+        "challenge": "Name one thing that is compulsory at school, and argue in one sentence whether it should stay that way."
+      },
+      "quiz": [
+        {
+          "q": "What does ERP 2 use to tell when a car passes a charging point?",
+          "options": [
+            "Cameras on every lamp post",
+            "Satellite navigation and an on-board unit",
+            "Gantries over the road",
+            "Drivers report it in an app"
+          ],
+          "answer": 1,
+          "explain": "The on-board unit uses satellite navigation, so physical gantries are no longer needed."
+        },
+        {
+          "q": "How did suspects in Singapore sell wild animals, according to the report?",
+          "options": [
+            "At night markets",
+            "Through online messaging platforms",
+            "At pet shops",
+            "At the airport"
+          ],
+          "answer": 1,
+          "explain": "Officers targeted people suspected of using messaging apps to trade wildlife, and recovered over 100 live animals."
+        },
+        {
+          "q": "Why are the Beta Pictoris b results not yet certain?",
+          "options": [
+            "The telescope was broken",
+            "The study has not yet been checked by other experts",
+            "The planet has disappeared",
+            "Nobody could see the lights"
+          ],
+          "answer": 1,
+          "explain": "It was posted as a preprint and has not been peer reviewed yet, so other scientists still need to check it."
+        }
+      ],
+      "discuss": "Anne Libera says treat jokes like experiments: try, notice what works, adjust. What is something you are 'bad at for now' that you could treat as an experiment?"
+    }
+  },
+  "sourceRules": {
+    "excluded": [
+      "Stomp",
+      "Mothership"
+    ],
+    "note": "Adrian, 13 Dec 2026: never use articles from these sources."
+  },
+  "swap": {
+    "kaylie": {
+      "from": "natalie",
+      "read": 3,
+      "q": "What does the comedy teacher say you should treat jokes like?",
+      "options": [
+        "Secrets",
+        "Science experiments",
+        "Homework",
+        "Magic tricks"
+      ],
+      "answer": 1,
+      "explain": "She says guess what will work, try it, and change what does not, just like an experiment."
+    },
+    "natalie": {
+      "from": "kaylie",
+      "read": 2,
+      "q": "How wide was Earth's mini-moon, 2026 QQ8?",
+      "options": [
+        "About 1.8 metres",
+        "About 180 metres",
+        "About 18 kilometres",
+        "About 1,800 kilometres"
+      ],
+      "answer": 0,
+      "explain": "It was only about 1.8 metres wide, roughly the height of a tall man."
+    }
+  },
+  "board": {
+    "asOf": "2026-12-19",
+    "rows": [
+      {
+        "reader": "kaylie",
+        "date": "2026-12-13",
+        "week": "2026-12-14",
+        "points": 88
+      }
+    ]
+  }
+}
