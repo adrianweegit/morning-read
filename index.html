@@ -276,6 +276,14 @@ section>h2{font-size:30px;margin-bottom:12px}
 
   const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  // Open the page with #reset at the end to clear this phone's points, streaks and progress.
+  if (location.hash === '#reset') {
+    if (confirm('Clear all Morning read points, streaks and progress saved on this phone?')) {
+      try { Object.keys(localStorage).filter(k => k.startsWith('mr-')).forEach(k => localStorage.removeItem(k)); } catch {}
+      alert('Cleared. This phone starts fresh.');
+    }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
 
   const streakOf = id => {
     const s = load('mr-streak-' + id, {last:'', n:0});
