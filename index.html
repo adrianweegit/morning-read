@@ -161,17 +161,9 @@ section>h2{font-size:30px;margin-bottom:12px}
 .done-card p{margin:6px 0 0;font-weight:700}
 .done-card .big{font:800 52px/1 "Baloo 2",sans-serif}
 .saved{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700}
-.sendbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;margin-top:12px}
-.sendbox p{margin:0 0 10px;font-weight:700}
-.code{font:800 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--card);border-radius:12px;padding:10px 12px;user-select:all;-webkit-user-select:all;word-break:break-all;margin-bottom:10px}
 .conf{position:absolute;inset:0;pointer-events:none}
 .conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
-.addc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.addc summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}
-.addc form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.addc input{flex:1 1 200px;font:700 16px/1.3 Nunito,sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
-.addc .btn{--c:var(--ink)}
 .who .meta .dn{background:#fff;color:var(--c);border-radius:999px;padding:0 10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.conf{display:none}}
 </style>
@@ -208,10 +200,6 @@ section>h2{font-size:30px;margin-bottom:12px}
   </div>
   <div class="wrap">
     <div class="lg" id="league"></div>
-    <details class="lg addc" id="addc" hidden><summary>Add points from a code</summary>
-      <p class="lsmall">When one of the girls sends you a code from her own phone, paste her whole message here.</p>
-      <form id="addform" autocomplete="off"><input id="addin" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Paste the message or code"><button class="btn" type="submit">Add</button></form>
-      <p class="lnote" id="addmsg" aria-live="polite"></p></details>
     <div class="pick" id="pick"></div>
     <p class="foot">Tip: open your own page straight away by adding it to your Home Screen. Progress and streaks are saved on this device.</p>
   </div>
@@ -416,28 +404,6 @@ section>h2{font-size:30px;margin-bottom:12px}
   const allDone = (id, s) => parts(id, s).every(x => x.done >= x.total);
   const onBoard = (key, p) => [...rows, ...boardRows()].some(r => r && r.reader + '-' + r.date === key && +r.points >= p);
 
-  // ---- Score codes (for phones that can't reach the shared scoreboard) ----
-  const yy = d => d.slice(2).replace(/-/g, '');
-  const unyy = c => '20' + c.slice(0, 2) + '-' + c.slice(2, 4) + '-' + c.slice(4, 6);
-  const csum = str => { let h = 7; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) % 1679616; return h.toString(36).toUpperCase().padStart(4, '0').slice(-2); };
-  function makeCode(id, date, week, p) { const body = `${id[0].toUpperCase()}${yy(date)}-${yy(week)}-${p}`; return body + '-' + csum(body); }
-  function readCode(txt) {
-    const m = String(txt || '').toUpperCase().match(/([A-Z])(\d{6})-(\d{6})-(\d{1,3})-([A-Z0-9]{2})/);
-    if (!m) return null;
-    const body = `${m[1]}${m[2]}-${m[3]}-${m[4]}`;
-    const id = Object.keys(data.readers).find(k => k[0].toUpperCase() === m[1]);
-    const p = +m[4];
-    if (csum(body) !== m[5] || !id || p > 110) return {bad:true};
-    return {id, date:unyy(m[2]), week:unyy(m[3]), p};
-  }
-  function sendBox(p) {
-    const code = makeCode(who, data.date, st.week || thisWeek(), p);
-    const text = `${data.readers[who].name}'s Morning read points for ${nice(data.date)}: ${p}. Code: ${code}`;
-    return `<div class="sendbox"><p>Send this code to Dad. When he adds it on his phone, your points join the race.</p>
-      <div class="code">${esc(code)}</div>
-      <div class="acts"><button class="btn solid" type="button" data-send="${esc(text)}">Send to Dad</button><button class="btn" type="button" data-copy="${esc(text)}">Copy</button></div>
-      <p class="lsmall" id="sendmsg" aria-live="polite"></p></div>`;
-  }
   function confetti() {
     const box = $('conf'); if (!box) return;
     const cols = ['#ffcf3d', '#ffffff', '#5fd89a', '#ff9bd2', '#8fd3ff'];
@@ -456,8 +422,7 @@ section>h2{font-size:30px;margin-bottom:12px}
       const saving = (dbState === 'live' && ss === 'saving') || dbState === 'wait';
       html += `<div class="done-card"><div class="conf" id="conf"></div><h3>All done for today!</h3><p><span class="big">${p}</span> points</p>
         <div class="saved">${saved ? 'Saved. Your points are on the scoreboard, so you can close the app.' : saving ? 'Saving your points…'
-          : 'Saved on this phone. Send your points to Dad so they count in the race.'}</div>
-        ${saved || saving ? '' : sendBox(p)}</div>`;
+          : 'Saved on this phone, but not on the scoreboard yet. Open Morning read again later with the internet on, and it will try again.'}</div></div>`;
     } else {
       html += '<p class="lead" style="margin-top:12px">Finish everything above to complete today. Your answers and points save by themselves as you go.</p>';
     }
@@ -532,11 +497,8 @@ section>h2{font-size:30px;margin-bottom:12px}
     else note = `${name(lead)} leads by ${t[lead].p - t[sorted[1]].p} points.`;
     const lwTop = [...ids].sort((a, b) => lw[b].p - lw[a].p);
     const lwLine = lw[lwTop[0]].p ? (lw[lwTop[0]].p > lw[lwTop[1]].p ? `Last week: ${name(lwTop[0])} won, ${lw[lwTop[0]].p} to ${lw[lwTop[1]].p}.` : `Last week ended in a tie.`) : '';
-    const asOf = data.board && data.board.asOf;
-    const sync = dbState === 'off' ? (asOf ? `Points from other phones were last brought in on ${nice(asOf)}. When you finish, send your points to Dad so they count.`
-        : 'Only this phone\'s points show here. When you finish, send your points to Dad so they count.')
+    const sync = dbState === 'off' ? 'Can\'t reach the scoreboard, so only this phone\'s points show here. Your points will be added when the internet is back.'
       : dbState === 'slow' ? 'Can\'t reach the scoreboard right now, so these points may be out of date.' : '';
-    $('addc').hidden = dbState !== 'live';
     $('league').innerHTML = `<div class="lgh"><h2>This week's race</h2><span>Monday to Sunday</span></div>
       ${ids.map(id => `<div class="lr"><span class="ln">${lead === id ? crown : ''}${name(id)}</span>
         <div class="lb"><div style="width:${Math.round(t[id].p / max * 100)}%;background:var(--${id === 'natalie' ? 'n' : 'k'})"></div></div><b>${t[id].p}</b>
@@ -653,16 +615,6 @@ section>h2{font-size:30px;margin-bottom:12px}
     const go = e.target.closest('[data-go]');
     if (go) { const el = $(go.dataset.go); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
     if (e.target.id === 'left') { $('finishsec').scrollIntoView({behavior:'smooth', block:'start'}); return; }
-    const sd = e.target.closest('[data-send],[data-copy]');
-    if (sd) {
-      const text = sd.dataset.send || sd.dataset.copy, msg = $('sendmsg');
-      const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-        .then(() => { msg.textContent = 'Copied. Paste it in a message to Dad.'; })
-        .catch(() => { msg.textContent = 'Press and hold the code above to copy it, then send it to Dad.'; });
-      if (sd.dataset.send && navigator.share) navigator.share({text}).catch(err => { if (!err || err.name !== 'AbortError') copy(); });
-      else copy();
-      return;
-    }
     const swb = e.target.closest('[data-swap]');
     if (swb && !swb.disabled) { st.swap = +swb.dataset.swap; save(stateKey(who), st); renderSwap(); progress(); return; }
     const sb = e.target.closest('[data-say]');
@@ -692,20 +644,6 @@ section>h2{font-size:30px;margin-bottom:12px}
     if (e.target.id === 'openans') { st.open = e.target.value; save(stateKey(who), st); }
   });
   $('back').addEventListener('click', () => { location.hash = ''; });
-  $('addform').addEventListener('submit', e => {
-    e.preventDefault();
-    const c = readCode($('addin').value), msg = $('addmsg');
-    if (!c) { msg.textContent = 'I couldn\'t find a code in that. A code looks like N261219-261214-74-K7.'; return; }
-    if (c.bad) { msg.textContent = 'That code doesn\'t look right. Check that it was copied in full.'; return; }
-    if (!db || dbState !== 'live') { msg.textContent = 'The scoreboard isn\'t reachable right now. Try again in a moment.'; return; }
-    const name = data.readers[c.id].name, key = c.id + '-' + c.date;
-    const theirs = rows.find(r => r && r.reader === c.id && r.date === c.date);
-    if (theirs && +theirs.points >= c.p) { msg.textContent = `${name}'s ${theirs.points} points for ${nice(c.date)} are already on the board.`; return; }
-    msg.textContent = 'Adding…';
-    chain = chain.then(() => db.doc('scores/' + key).set({reader:c.id, date:c.date, week:c.week, points:c.p}))
-      .then(() => { msg.textContent = `Added ${name}'s ${c.p} points for ${nice(c.date)}.`; $('addin').value = ''; })
-      .catch(() => { msg.textContent = usingFirebase() ? 'I couldn\'t save it. Check the internet connection and try again.' : 'I couldn\'t save it. Open this page on the phone that is signed in to your Claude account.'; });
-  });
 
   function route() {
     const id = location.hash.slice(1);
